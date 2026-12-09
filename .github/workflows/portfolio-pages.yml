@@ -22,8 +22,8 @@ jobs:
     steps:
       - name: Download verified standalone portfolio
         run: |
-          curl --fail --location --retry 3 --output portfolio.zip 'https://visual-design-archive-33.racing-rose-7690.chatgpt.site/interview-site.zip?version=posters-20261107'
-          echo '003c072aec20ed26750c269d240e9004bbf8d683ab0ce356082cf3b7be5cfa09  portfolio.zip' | sha256sum --check
+          curl --fail --location --retry 3 --output portfolio.zip 'https://visual-design-archive-33.racing-rose-7690.chatgpt.site/interview-site.zip?version=resume-20261209'
+          echo 'a8e7bfd5f095bea4d7064c123aeef1130f3d14aa7fe65fde49a52248f06fe478  portfolio.zip' | sha256sum --check
           mkdir _site
           unzip -q portfolio.zip -d _site
           test -f _site/index.html
