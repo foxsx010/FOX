@@ -22,6 +22,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: enhancements/package-lock.json
+      - name: Build portfolio navigation
+        run: |
+          npm ci --prefix enhancements
+          npm run build --prefix enhancements
       - name: Download verified standalone portfolio
         id: snapshot
         continue-on-error: true
@@ -41,11 +50,12 @@ jobs:
       - name: Apply site enhancements
         run: |
           test -f _site/index.html
-          install -m 644 enhancements/fox-gooey-nav.css enhancements/fox-gooey-nav.js _site/
-          sed -i 's|</head>|<link rel="stylesheet" href="fox-gooey-nav.css"></head>|' _site/index.html
-          sed -i 's|</body>|<script defer src="fox-gooey-nav.js"></script></body>|' _site/index.html
-          grep -Fq 'href="fox-gooey-nav.css"' _site/index.html
-          grep -Fq 'src="fox-gooey-nav.js"' _site/index.html
+          install -m 644 enhancements/dist/fox-gooey-nav.css enhancements/dist/fox-gooey-nav.js _site/
+          install -m 644 enhancements/ReactBits-LICENSE.txt _site/
+          sed -i 's|</head>|<link rel="stylesheet" href="fox-gooey-nav.css?v=react-bits-1"></head>|' _site/index.html
+          sed -i 's|</body>|<script defer src="fox-gooey-nav.js?v=react-bits-1"></script></body>|' _site/index.html
+          grep -Fq 'href="fox-gooey-nav.css?v=react-bits-1"' _site/index.html
+          grep -Fq 'src="fox-gooey-nav.js?v=react-bits-1"' _site/index.html
       - name: Add motion reviews
         run: |
           curl --fail --location --retry 3 --output _site/bounce-cards-review.html 'https://raw.githubusercontent.com/foxsx010/FOX/328f2ca802b4483e80bc7635755bf7f6bf534823/reviews/bounce-cards.html'

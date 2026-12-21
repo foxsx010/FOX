@@ -1,73 +1,24 @@
-.site-header .fox-gooey-nav {
-  --fox-nav-fill: #171717;
-  --fox-nav-selected: #fff;
+.site-header .fox-gooey-mount {
   position: absolute;
   inset-inline-start: 50%;
   translate: -50% 0;
-  padding: 4px;
-  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-  border-radius: 999px;
-  isolation: isolate;
-  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  font-family: system-ui, sans-serif;
 }
 
-.flow-dark .site-header .fox-gooey-nav {
-  --fox-nav-fill: #f5f4ef;
-  --fox-nav-selected: #171717;
-}
+.fox-gooey-mount:has(.gooey-nav) + .header-note { display: none; }
 
-.fox-gooey-nav + .header-note {
-  display: none;
-}
-
-.fox-gooey-filter { position: absolute; width: 0; height: 0; }
-
-.fox-gooey-links {
-  position: relative;
-  display: flex;
-  gap: 3px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  z-index: 1;
-}
-
-.fox-gooey-links a {
-  display: grid;
+.fox-gooey-mount .gooey-nav__link {
+  justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding-inline: 14px;
-  place-items: center;
-  border-radius: 999px;
-  color: inherit;
-  text-decoration: none;
-  font: 600 13px/1 system-ui, sans-serif;
-}
-
-.fox-gooey-links a[aria-current="location"] { color: var(--fox-nav-selected); }
-.fox-gooey-links a:hover { box-shadow: inset 0 0 0 1px currentColor; }
-.fox-gooey-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-.fox-gooey-effect {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  filter: url(#fox-gooey);
-}
-
-.fox-gooey-pill,
-.fox-gooey-drop {
-  position: absolute;
-  inset: 0 auto auto 0;
-  border-radius: 999px;
-  background: var(--fox-nav-fill);
 }
 
 @media (max-width: 600px) {
-  .site-header .fox-gooey-nav { top: calc(100% + 6px); background: rgb(var(--page-bg, 245), var(--page-bg, 245), var(--page-bg, 245)); }
-  .fox-gooey-links a { padding-inline: 12px; }
+  .site-header .fox-gooey-mount { top: calc(100% + 6px); }
+  .fox-gooey-mount .gooey-nav { --gn-x: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fox-gooey-effect { filter: none; }
+  .fox-gooey-mount .gooey-nav__link { transition: none; }
 }

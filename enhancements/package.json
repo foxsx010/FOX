@@ -1,0 +1,12 @@
+{
+  "name": "fox-site-enhancements",
+  "private": true,
+  "scripts": {
+    "build": "esbuild fox-gooey-nav.jsx --bundle --minify --jsx=automatic --target=es2020 --outdir=dist"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
