@@ -6,8 +6,8 @@ import './fox-gooey-nav.css';
 
 const navigation = [
   { id: 'intro', en: 'Home', zh: '首页' },
-  { id: 'portfolio', en: 'Work', zh: '作品' },
   { id: 'about', en: 'About', zh: '关于' },
+  { id: 'portfolio', en: 'Work', zh: '作品' },
   { id: 'contact', en: 'Contact', zh: '联系' },
 ];
 
@@ -21,6 +21,9 @@ function SectionNavigation({ sections }) {
     Math.max(0, navigation.findIndex(({ id }) => location.hash === '#' + id))
   );
   const pending = useRef(null);
+  const dock = useRef(null);
+  const trigger = useRef(null);
+  const [open, setOpen] = useState(false);
   const items = useMemo(() => navigation.map(item => ({
     label: item[language], href: '#' + item.id,
   })), [language]);
@@ -79,6 +82,50 @@ function SectionNavigation({ sections }) {
     };
   }, [sections]);
 
+  useEffect(() => {
+    const edge = 24;
+    const leaveRoom = 12;
+    const keyboardFocus = () => dock.current?.contains(document.activeElement) &&
+      document.activeElement.matches(':focus-visible');
+
+    function followPointer(event) {
+      if (event.pointerType !== 'mouse') return;
+      if (event.clientY <= edge) setOpen(true);
+      else if (event.clientY > dock.current.getBoundingClientRect().bottom + leaveRoom &&
+          !keyboardFocus()) setOpen(false);
+    }
+
+    function leaveViewport() {
+      if (!keyboardFocus()) setOpen(false);
+    }
+
+    document.addEventListener('pointermove', followPointer, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leaveViewport);
+    window.addEventListener('blur', leaveViewport);
+    return () => {
+      document.removeEventListener('pointermove', followPointer);
+      document.documentElement.removeEventListener('pointerleave', leaveViewport);
+      window.removeEventListener('blur', leaveViewport);
+    };
+  }, []);
+
+  function handleEscape(event) {
+    if (event.key !== 'Escape' || !open) return;
+    event.stopPropagation();
+    trigger.current.focus();
+    setOpen(false);
+  }
+
+  function handleLink(event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash === link.hash) document.getElementById(link.hash.slice(1)).scrollIntoView();
+    else location.hash = link.hash;
+    if (matchMedia('(hover: none)').matches) setOpen(false);
+  }
+
   function handleChange(index, item) {
     pending.current = { index, until: performance.now() + 1200 };
     setActiveIndex(index);
@@ -86,22 +133,34 @@ function SectionNavigation({ sections }) {
   }
 
   return (
-    <GooeyNav
-      items={items}
-      initialActiveIndex={0}
-      activeIndex={activeIndex}
-      theme="dark"
-      size="md"
-      frame={true}
-      particleCount={15}
-      spread={56}
-      animationTime={600}
-      timeVariance={300}
-      gooeyness={0.5}
-      wobble={0.5}
-      hoverEffect={true}
-      onChange={handleChange}
-    />
+    <div ref={dock} className="fox-gooey-dock" data-open={open ? '' : undefined}
+      onKeyDown={handleEscape}
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}>
+      <button ref={trigger} type="button" className="fox-gooey-trigger"
+        aria-expanded={open} aria-controls="fox-gooey-panel" onClick={() => setOpen(!open)}>
+        {language === 'en' ? 'Menu' : '导航'}
+      </button>
+      <div id="fox-gooey-panel" className="fox-gooey-panel" onClick={handleLink} inert={!open}>
+        <GooeyNav
+          items={items}
+          initialActiveIndex={0}
+          activeIndex={activeIndex}
+          theme="dark"
+          size="md"
+          frame={true}
+          particleCount={15}
+          spread={56}
+          animationTime={600}
+          timeVariance={300}
+          gooeyness={0.5}
+          wobble={0.5}
+          hoverEffect={true}
+          onChange={handleChange}
+        />
+      </div>
+    </div>
   );
 }
 

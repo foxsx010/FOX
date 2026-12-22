@@ -1,12 +1,43 @@
 .site-header .fox-gooey-mount {
   position: absolute;
+  top: 10px;
   inset-inline-start: 50%;
   translate: -50% 0;
   max-width: calc(100vw - 24px);
   font-family: system-ui, sans-serif;
 }
 
-.fox-gooey-mount:has(.gooey-nav) + .header-note { display: none; }
+.fox-gooey-mount:has(.gooey-nav) + .header-note,
+.fox-reading-progress { display: none !important; }
+
+.fox-gooey-panel {
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-24px) scale(.88);
+  transform-origin: top center;
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(.2,.75,.25,1),
+    visibility 0s linear 260ms;
+}
+
+.fox-gooey-dock[data-open] .fox-gooey-panel {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.fox-gooey-mount .gooey-nav--framed {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.fox-gooey-mount .gooey-nav__rim { box-shadow: inset 0 0 0 1px currentColor; opacity: .2; }
 
 .fox-gooey-mount .gooey-nav__link {
   justify-content: center;
@@ -14,11 +45,42 @@
   min-height: 44px;
 }
 
+body:not(.flow-dark) .fox-gooey-mount .gooey-nav__item:not([data-active]) > a {
+  color: #28272b;
+}
+
+.fox-gooey-trigger {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: 2;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  clip-path: inset(50%);
+  width: max-content;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: rgb(var(--page-bg, 245), var(--page-bg, 245), var(--page-bg, 245));
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fox-gooey-trigger:focus-visible { clip-path: none; }
+.fox-gooey-trigger[aria-expanded="true"]:focus-visible { transform: translateY(62px); }
+
 @media (max-width: 600px) {
   .site-header .fox-gooey-mount { top: calc(100% + 6px); }
   .fox-gooey-mount .gooey-nav { --gn-x: 12px; }
 }
 
+@media (hover: none) {
+  .fox-gooey-trigger { clip-path: none; min-height: 44px; }
+  .fox-gooey-trigger[aria-expanded="true"]:focus-visible { transform: none; }
+  .fox-gooey-dock { padding-top: 48px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fox-gooey-mount .gooey-nav__link { transition: none; }
+  .fox-gooey-panel, .fox-gooey-mount .gooey-nav__link { transition: none; }
 }
