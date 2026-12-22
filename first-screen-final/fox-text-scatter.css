@@ -1,0 +1,13 @@
+/* One line of editorial type, with a stable layout beneath the interactive glyphs. */
+.splash-screen .hero-title{max-width:1240px;width:100%;align-items:center;text-align:center}
+.splash-screen .journey-title{position:relative;display:block;width:max-content;max-width:none;font-size:clamp(30px,10.3vw,172px);font-weight:900;font-style:italic;letter-spacing:-.05em;line-height:1.15;white-space:pre;margin:30px 0 37px;text-align:left;overflow:visible;user-select:none;-webkit-user-select:none;isolation:isolate}
+.scatter-reference{display:inline-block;white-space:pre;visibility:visible}
+.scatter-ready .scatter-reference{visibility:hidden}
+.scatter-letter{position:absolute;display:block;line-height:inherit;pointer-events:none;white-space:pre;transform-origin:50% 55%;backface-visibility:hidden;will-change:transform}
+.splash-screen .hero-lower{position:relative;z-index:2;max-width:595px;padding-top:23px}
+@media(min-width:851px) and (max-height:820px){.splash-screen .journey-title{font-size:clamp(90px,10vw,148px);margin:25px 0 31px}}
+@media(max-width:850px){.splash-screen .journey-title{font-size:10.3vw;margin:27px 0 30px}}
+@media(max-width:600px){.splash-screen .journey-title{font-size:10.3vw;letter-spacing:-.045em;margin:26px 0 31px;line-height:1.2}.splash-screen .hero-lower{max-width:360px;padding-top:17px}}
+@media(max-width:360px),(max-height:730px) and (max-width:600px){.splash-screen .journey-title{font-size:10.2vw;margin:23px 0 27px}.splash-screen .hero-lower{padding-top:13px}}
+@media(prefers-reduced-motion:reduce){.scatter-letter{will-change:auto}}
+@media print{.scatter-ready .scatter-reference{visibility:visible}.scatter-letter{display:none}}

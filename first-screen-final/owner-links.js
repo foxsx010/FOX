@@ -1,0 +1,1 @@
+'use strict';fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.canManage)document.querySelectorAll('[data-owner-only]').forEach(el=>el.hidden=false)}).catch(()=>{});

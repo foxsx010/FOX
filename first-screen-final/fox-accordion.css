@@ -1,0 +1,21 @@
+@font-face{font-family:FoxManrope;src:url('assets/fonts/manrope.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+/* Reference proportions: flat cards, fixed type and a gently expanding active panel. */
+.work-accordion,.work-accordion *{font-family:FoxManrope,var(--fox-ui-font)!important}
+.work-accordion{display:flex;gap:18px;width:100%;padding:0;background:transparent;min-width:0;isolation:isolate}
+.work-category-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:1 1 0;min-width:0;height:296px;padding:40px 32px 32px;border:0;border-radius:0;background:#fff;color:#0b0b0c;text-align:left;overflow:hidden;box-shadow:none;transition:flex-grow .65s cubic-bezier(.2,.8,.2,1),background-color .45s ease,color .45s ease,border-color .45s ease;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.work-category-card[data-active=true]{flex-grow:1.9;background:#0a0a0c;color:#fff;border-color:#0a0a0c}
+.work-card-meta{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px;margin:0 0 28px;font-size:14px;line-height:1.3}
+.work-card-number{font-size:14px;font-weight:700;letter-spacing:-.3px}
+.work-card-badge{font-size:13px;font-weight:500;letter-spacing:-.1px;line-height:1.2;white-space:nowrap;padding:6px 10px;border:1px solid #e1e1e1;border-radius:99px;transition:border-color .45s}
+.work-category-card[data-active=true] .work-card-badge{border-color:#68686b}
+.work-card-title{flex:0 0 auto;display:block;font-size:28px;font-weight:500;line-height:1.35;letter-spacing:-.8px;margin:0;overflow-wrap:normal;word-break:normal}
+.work-card-details{flex:0 0 auto;display:block;max-height:0;opacity:0;overflow:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .45s ease,max-height .45s ease}
+.work-category-card[data-active=true] .work-card-details{max-height:142px;opacity:1;transform:translateY(0);transition-delay:.12s,0s,0s}
+.work-card-description{display:block;font-size:18px;line-height:1.5;font-weight:400;letter-spacing:0;color:#bdbdbf;margin:14px 0 12px}
+.work-card-tags{display:flex;flex-wrap:wrap;gap:6px 8px}
+.work-card-tags>span{display:inline-block;padding:4px 11px;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:-.2px;background:#242426;border:1px solid #373739;border-radius:99px;color:#eee;white-space:nowrap}
+.work-category-card:focus-visible{outline:none}.work-category-card:focus-visible .work-card-title{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+@media(min-width:901px) and (max-width:1100px){.work-accordion{gap:12px}.work-category-card{padding:25px 22px}.work-card-badge{font-size:11px;padding:5px 7px}.work-card-description{font-size:17px}.work-card-tags>span{font-size:12px;padding:4px 8px}.work-card-title{font-size:26px}}
+@media(max-width:900px){.work-accordion{flex-direction:column;gap:12px}.work-category-card{flex:0 0 auto;height:92px;padding:20px 24px;transition:height .65s cubic-bezier(.2,.8,.2,1),background-color .45s ease,color .45s ease,border-color .45s ease}.work-category-card[data-active=true]{height:280px;flex-grow:0}.work-card-meta{position:absolute;left:24px;right:24px;top:20px;min-height:24px;margin:0}.work-card-number{font-size:12px}.work-card-badge{font-size:11px;padding:4px 8px}.work-card-title{margin-top:34px;font-size:23px;line-height:1.35;letter-spacing:-.6px}.work-card-description{font-size:17px;margin-top:16px;margin-bottom:14px}.work-card-tags>span{font-size:13px;padding:4px 10px}.work-category-card[data-active=true] .work-card-details{max-height:164px}}
+@media(max-width:360px){.work-category-card{padding-left:20px;padding-right:20px}.work-card-meta{left:20px;right:20px}.work-card-description{font-size:16px}.work-card-tags{gap:6px}.work-card-tags>span{font-size:12px;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.work-category-card,.work-card-details,.work-card-badge{transition:none!important}.work-card-details{transform:none}}

@@ -1,0 +1,22 @@
+/* The switch sits at the exact lower-right location requested. */
+.staggered-menu-panel .sm-socials{position:relative}
+.staggered-menu-panel .sm-socials-list{padding-right:75px;gap:14px}
+.fox-squish-switch{--ss-x:3px;--ss-sx:1;--ss-sy:1;position:absolute;right:0;bottom:0;display:block;width:64px;height:30px;padding:0;border:0;border-radius:17px;background:#252528;cursor:pointer;touch-action:none;user-select:none;transition:background .32s ease,color .32s ease;isolation:isolate;overflow:hidden}
+.fox-squish-switch[data-on]{background:#e9e9e9}
+.fox-squish-switch:focus-visible{outline:2px solid #5227ff;outline-offset:4px}
+.fox-squish-track{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;border-radius:inherit}
+.fox-squish-thumb{position:absolute;top:3px;left:0;width:28px;height:24px;transform:translateX(var(--ss-x)) scale(var(--ss-sx),var(--ss-sy));transform-origin:center;border-radius:14px;background:#f5f5f5;box-shadow:0 1px 3px #0002;transition:background .32s ease;will-change:transform;z-index:0}
+.fox-squish-switch[data-on] .fox-squish-thumb{background:#252528}
+.fox-squish-label{position:relative;z-index:1;font-family:Arial,Helvetica,sans-serif!important;font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1;color:#f5f5f5;pointer-events:none;transition:color .25s}
+.fox-squish-label.cn{color:#222}
+.fox-squish-switch[data-on] .fox-squish-label.en{color:#fff}
+.fox-squish-switch[data-on] .fox-squish-label.cn{color:#252528}
+.fox-squish-switch:not([data-on]) .fox-squish-label.en{color:#d0d0d0}
+/* Keep the exact existing silver-logo geometry and use a software renderer only when necessary. */
+#contact-metallic .metallic-compat{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none}
+#contact-metallic[data-cpu-ready] .metallic-compat{opacity:1}
+#contact-metallic[data-cpu-ready] .fox-metal-logo:not(.is-ready) .metallic-fallback{visibility:hidden}
+#contact-metallic:has(.fox-metal-logo.is-ready) .metallic-compat{display:none}
+.fox-reading-progress{display:none!important}
+@media(max-width:380px){.staggered-menu-panel .sm-socials-list{gap:9px;padding-right:69px}.staggered-menu-panel .sm-socials-link{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.fox-squish-switch,.fox-squish-thumb,.fox-squish-label{transition:none!important}}

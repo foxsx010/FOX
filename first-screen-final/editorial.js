@@ -1,0 +1,2 @@
+'use strict';
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('motion-ready');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{rootMargin:'180px 0px',threshold:0});document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));}

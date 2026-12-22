@@ -1,0 +1,18 @@
+.fox-opening-layer{display:none;position:fixed;inset:0;z-index:10000;overflow:hidden;touch-action:none;background:transparent;isolation:isolate}
+.fox-opening .fox-opening-layer{display:block}
+.fox-opening-svg{display:block;width:100%;height:100%}
+.opening-skip{position:absolute;right:clamp(20px,3vw,48px);bottom:max(24px,env(safe-area-inset-bottom));border:0;border-bottom:1px solid #555;padding:10px 0;background:transparent;color:#aaa;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.opening-skip:hover,.opening-skip:focus-visible{color:#fff;border-color:#fff}
+.fox-opening-hold .reveal-word,.fox-opening-hold .hero-title>.label,.fox-opening-hold .hero-note,.fox-opening-hold .about,.fox-opening-hold .scroll-cue{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.fox-opening-layer{display:none!important}}
+.opening-type-container{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(22px,5vw,80px);opacity:1;transition:opacity .24s ease;pointer-events:none;color:#fff}
+.opening-type-container[hidden]{display:none}
+.opening-type-container.is-fading{opacity:0}
+.opening-type-text{width:min(100%,1100px);min-height:3.2em;display:block!important;text-align:center;font-size:clamp(24px,3.4vw,52px);font-weight:550;line-height:1.65;letter-spacing:.015em;white-space:pre-wrap;text-wrap:pretty}
+.opening-type-cursor{color:#2459ff;margin-left:.16em!important;font-weight:400}
+.opening-type-announcement{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.opening-type-text{font-size:clamp(22px,6vw,30px);line-height:1.8;min-height:5.4em;letter-spacing:0}.opening-type-container{padding:24px}}
+#opening-type-mount{width:min(100%,1100px)}
+
+/* Keep the homepage hidden until the opening reaches its actual zoom reveal. */
+.fox-opening-hold body>main,.fox-opening-hold body>.site-header{visibility:hidden!important}

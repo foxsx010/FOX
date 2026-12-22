@@ -1,0 +1,19 @@
+.site-header .fox-language-button{position:relative;flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:136px;height:48px;padding:0 13px;border:0;background:transparent;color:inherit;cursor:pointer;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.fox-language-button:focus-visible{outline:2px solid #123dff;outline-offset:3px}
+.language-dot{position:relative;z-index:2;flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:currentColor}
+.language-window{position:relative;flex:0 0 90px;height:25px;overflow:visible;pointer-events:none}
+.fox-language-button .language-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;font-family:Impact,"Arial Narrow",Arial,sans-serif!important;font-size:19px;font-weight:900;letter-spacing:-.35px;line-height:1;white-space:nowrap;will-change:transform}
+.language-next{visibility:hidden}
+html[lang=en]{--fox-ui-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
+html[lang=en] .about-content{max-width:1000px}
+html[lang=en] .about-story{max-width:820px;margin-inline:auto}
+html[lang=en] .about-story p{line-height:1.85}
+html[lang=en] .work-card-title{font-size:clamp(22px,2vw,28px);letter-spacing:-.7px}
+html[lang=en] .work-card-description{font-size:16px;line-height:1.45;margin:12px 0}
+html[lang=en] .work-card-tags{gap:5px}
+html[lang=en] .work-card-tags>span{font-size:12px;padding:4px 8px}
+html[lang=en] .work-category-card[data-active=true] .work-card-details{max-height:175px}
+html[lang=en] .contact-nav button{min-width:0}
+html[lang=en] .cv-job h3{overflow-wrap:anywhere}
+@media(max-width:900px){html[lang=en] .work-category-card[data-active=true]{height:290px}html[lang=en] .work-card-description{font-size:17px}}
+@media(max-width:600px){.site-header .fox-language-button{width:116px;height:44px;padding:0 7px;gap:7px}.language-window{flex-basis:83px}.fox-language-button .language-label{font-size:18px}html[lang=en] .about-content h2{font-size:clamp(26px,6.5vw,38px)}html[lang=en] .about-story p{font-size:17px}html[lang=en] .desktop-break{display:none}html[lang=en] .contact-nav button{font-size:15px}html[lang=en] .hero-note p{font-size:12px}}

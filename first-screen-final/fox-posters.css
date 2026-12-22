@@ -1,0 +1,12 @@
+/* Gallery rhythm: two portrait triptychs, followed by two full-width banners. */
+.poster-gallery .poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 26px;align-items:start;margin:0 0 80px;min-width:0}
+.poster-gallery .poster-grid .art-block{width:100%;max-width:none;margin:0;align-self:start;min-width:0}
+.poster-gallery .poster-grid .poster-landscape{grid-column:1/-1;margin-top:8px}
+.poster-gallery .poster-grid .frame{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.poster-gallery .poster-grid .frame::before,.poster-gallery .poster-grid .frame::after{display:none;content:none}
+.poster-gallery .poster-grid .frame a,.poster-gallery .poster-grid picture{display:block;width:100%}
+.poster-gallery .poster-grid .frame img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0;box-shadow:none}
+.poster-gallery .poster-grid figcaption{display:flex;justify-content:space-between;gap:10px;padding:14px 0 0;font-size:11px;line-height:1.6;letter-spacing:0;color:#777}
+.poster-gallery .poster-grid figcaption span:last-child{flex:0 0 auto;font-size:10px;color:#999}
+@media(max-width:900px){.poster-gallery .poster-grid{gap:36px 18px}.poster-gallery .poster-grid figcaption{font-size:10px}}
+@media(max-width:600px){.poster-gallery .poster-grid{grid-template-columns:minmax(0,1fr);gap:34px;margin-bottom:50px}.poster-gallery .poster-grid .poster-landscape{margin-top:4px}.poster-gallery .poster-grid figcaption{padding-top:12px;font-size:11px}}

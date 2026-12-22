@@ -1,0 +1,4 @@
+assets/*
+!assets/brand/
+!assets/fonts/
+__pycache__/

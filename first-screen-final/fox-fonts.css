@@ -1,0 +1,4 @@
+/* System sans-serif UI; preserve the opening artistic title. */
+:root{--fox-ui-font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif}
+html,body,body *,body *::before,body *::after{font-family:var(--fox-ui-font)!important}
+.journey-title,.journey-title *,.journey-title::before,.journey-title::after{font-family:Arial,"Helvetica Neue",sans-serif!important}
